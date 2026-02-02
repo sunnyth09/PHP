@@ -1,0 +1,58 @@
+<?php $_shouldextend[1]=1; ?>
+
+<?php $this->startSection('title', 'Quản lý Sản phẩm'); ?>
+
+<?php $this->startSection('content'); ?>
+<div class="d-flex justify-content-between align-items-center mb-4">
+ <h2>Danh sách Sản phẩm</h2>
+ <a href="/admin/products/create" class="btn btn-primary"><i class="fa-solid fa-plus me-2"></i>Thêm mới</a>
+</div>
+
+<div class="card shadow-sm">
+ <div class="card-body">
+ <table class="table table-hover align-middle">
+ <thead>
+ <tr>
+ <th scope="col">#</th>
+ <th scope="col" style="width: 80px;">Hình</th>
+ <th scope="col">Tên sản phẩm</th>
+ <th scope="col">Danh mục</th>
+ <th scope="col">Trạng thái</th>
+ <th scope="col">Thao tác</th>
+ </tr>
+ </thead>
+ <tbody>
+ <?php $__empty_1 = true; foreach($products as $prod): $__empty_1 = false; ?>
+ <tr>
+ <th scope="row"><?php echo \htmlentities($prod->id??'', ENT_QUOTES, 'UTF-8', false); ?></th>
+ <td>
+ <img src="<?php echo \htmlentities($prod->image ?? 'https://via.placeholder.com/50'??'', ENT_QUOTES, 'UTF-8', false); ?>" alt="" class="img-thumbnail" width="50">
+ </td>
+ <td>
+ <div class="fw-bold"><?php echo \htmlentities($prod->name??'', ENT_QUOTES, 'UTF-8', false); ?></div>
+ <small class="text-muted"><?php echo \htmlentities($prod->slug??'', ENT_QUOTES, 'UTF-8', false); ?></small>
+ </td>
+ <td><?php echo \htmlentities($prod->category_name ?? 'N/A'??'', ENT_QUOTES, 'UTF-8', false); ?></td>
+ <td>
+ <?php if($prod->is_active): ?>
+ <span class="badge bg-success">Hiển thị</span>
+ <?php else: ?>
+ <span class="badge bg-secondary">Ẩn</span>
+ <?php endif; ?>
+ </td>
+ <td>
+ <a href="/admin/products/edit/<?php echo \htmlentities($prod->id??'', ENT_QUOTES, 'UTF-8', false); ?>" class="btn btn-sm btn-outline-primary me-1">Sửa</a>
+ <a href="/admin/products/delete/<?php echo \htmlentities($prod->id??'', ENT_QUOTES, 'UTF-8', false); ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+ </td>
+ </tr>
+ <?php endforeach; if ($__empty_1): ?>
+ <tr>
+ <td colspan="6" class="text-center py-4">Chưa có sản phẩm nào.</td>
+ </tr>
+ <?php endif; ?>
+ </tbody>
+ </table>
+ </div>
+</div>
+<?php $this->stopSection(); ?>
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('layouts.admin'); } ?>

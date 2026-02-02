@@ -1,0 +1,183 @@
+<?php $_shouldextend[1]=1; ?>
+
+<?php $this->startSection('title', 'Chỉnh sửa sản phẩm'); ?>
+
+<?php $this->startSection('content'); ?>
+<div class="d-flex justify-content-between align-items-center mb-4">
+ <h2>Chỉnh sửa Sản phẩm: <?php echo \htmlentities($product->name??'', ENT_QUOTES, 'UTF-8', false); ?></h2>
+ <a href="/admin/products" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-2"></i>Quay lại</a>
+</div>
+
+<form action="/admin/products/update/<?php echo \htmlentities($product->id??'', ENT_QUOTES, 'UTF-8', false); ?>" method="POST" enctype="multipart/form-data">
+ <div class="row">
+ <!-- Thông tin chung -->
+ <div class="col-md-8">
+ <div class="card shadow-sm mb-4">
+ <div class="card-header bg-white py-3">
+ <h5 class="mb-0">Thông tin chung</h5>
+ </div>
+ <div class="card-body">
+ <div class="mb-3">
+ <label class="form-label">Tên sản phẩm <span class="text-danger">*</span></label>
+ <input type="text" class="form-control" name="name" value="<?php echo \htmlentities($product->name??'', ENT_QUOTES, 'UTF-8', false); ?>" required>
+ </div>
+
+ <div class="mb-3">
+ <label class="form-label">Mô tả ngắn</label>
+ <textarea class="form-control" name="description" rows="3"><?php echo \htmlentities($product->description??'', ENT_QUOTES, 'UTF-8', false); ?></textarea>
+ </div>
+
+ <div class="mb-3">
+ <label class="form-label">Nội dung chi tiết</label>
+ <textarea class="form-control" name="content" rows="6"><?php echo \htmlentities($product->content??'', ENT_QUOTES, 'UTF-8', false); ?></textarea>
+ </div>
+ </div>
+ </div>
+
+ <!-- Biến thể sản phẩm -->
+ <div class="card shadow-sm mb-4">
+ <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+ <h5 class="mb-0">Biến thể sản phẩm (Variant)</h5>
+ <button type="button" class="btn btn-sm btn-outline-primary" id="add-variant">
+ <i class="fa-solid fa-plus me-1"></i>Thêm biến thể
+ </button>
+ </div>
+ <div class="card-body">
+ <div class="table-responsive">
+ <table class="table table-bordered text-center align-middle" id="variant-table">
+ <thead class="bg-light">
+ <tr>
+ <th width="15%">Màu sắc</th>
+ <th width="15%">Kích thước</th>
+ <th width="20%">Giá (VNĐ)</th>
+ <th width="15%">Tồn kho</th>
+ <th width="25%">SKU (Mã kho)</th>
+ <th width="10%">Xóa</th>
+ </tr>
+ </thead>
+ <tbody>
+ <?php $__currentLoopData = $variants; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $index => $var): $loop = $this->incrementLoopIndices();  ?>
+ <tr class="variant-item">
+ <input type="hidden" name="variants[<?php echo \htmlentities($index??'', ENT_QUOTES, 'UTF-8', false); ?>][id]" value="<?php echo \htmlentities($var->id??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ <td><input type="text" name="variants[<?php echo \htmlentities($index??'', ENT_QUOTES, 'UTF-8', false); ?>][color]" value="<?php echo \htmlentities($var->color??'', ENT_QUOTES, 'UTF-8', false); ?>" class="form-control form-control-sm" required></td>
+ <td><input type="text" name="variants[<?php echo \htmlentities($index??'', ENT_QUOTES, 'UTF-8', false); ?>][size]" value="<?php echo \htmlentities($var->size??'', ENT_QUOTES, 'UTF-8', false); ?>" class="form-control form-control-sm" required></td>
+ <td><input type="number" name="variants[<?php echo \htmlentities($index??'', ENT_QUOTES, 'UTF-8', false); ?>][price]" value="<?php echo \htmlentities($var->price??'', ENT_QUOTES, 'UTF-8', false); ?>" class="form-control form-control-sm" required min="0"></td>
+ <td><input type="number" name="variants[<?php echo \htmlentities($index??'', ENT_QUOTES, 'UTF-8', false); ?>][stock]" value="<?php echo \htmlentities($var->stock_quantity??'', ENT_QUOTES, 'UTF-8', false); ?>" class="form-control form-control-sm" required min="0"></td>
+ <td><input type="text" name="variants[<?php echo \htmlentities($index??'', ENT_QUOTES, 'UTF-8', false); ?>][sku]" value="<?php echo \htmlentities($var->sku??'', ENT_QUOTES, 'UTF-8', false); ?>" class="form-control form-control-sm"></td>
+ <td><button type="button" class="btn btn-sm btn-danger remove-variant"><i class="fa-solid fa-trash"></i></button></td>
+ </tr>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Sidebar phải -->
+ <div class="col-md-4">
+ <!-- Phân loại -->
+ <div class="card shadow-sm mb-4">
+ <div class="card-header bg-white py-3">
+ <h5 class="mb-0">Phân loại</h5>
+ </div>
+ <div class="card-body">
+ <div class="mb-3">
+ <label class="form-label">Danh mục</label>
+ <select class="form-select" name="category_id">
+ <option value="">-- Chọn danh mục --</option>
+ <?php $__currentLoopData = $categories; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $cate): $loop = $this->incrementLoopIndices();  ?>
+ <option value="<?php echo \htmlentities($cate->id??'', ENT_QUOTES, 'UTF-8', false); ?>" <?php echo \htmlentities($product->category_id == $cate->id ? 'selected' : ''??'', ENT_QUOTES, 'UTF-8', false); ?>><?php echo \htmlentities($cate->name??'', ENT_QUOTES, 'UTF-8', false); ?></option>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </select>
+ </div>
+ <div class="mb-3">
+ <label class="form-label">Thương hiệu</label>
+ <select class="form-select" name="brand_id">
+ <option value="">-- Chọn thương hiệu --</option>
+ <?php $__currentLoopData = $brands; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $brand): $loop = $this->incrementLoopIndices();  ?>
+ <option value="<?php echo \htmlentities($brand->id??'', ENT_QUOTES, 'UTF-8', false); ?>" <?php echo \htmlentities($product->brand_id == $brand->id ? 'selected' : ''??'', ENT_QUOTES, 'UTF-8', false); ?>><?php echo \htmlentities($brand->name??'', ENT_QUOTES, 'UTF-8', false); ?></option>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </select>
+ </div>
+ <div class="form-check form-switch">
+ <input class="form-check-input" type="checkbox" name="is_active" value="1" id="is_active" <?php echo \htmlentities($product->is_active ? 'checked' : ''??'', ENT_QUOTES, 'UTF-8', false); ?>>
+ <label class="form-check-label" for="is_active">Hiển thị sản phẩm</label>
+ </div>
+ </div>
+ </div>
+
+ <!-- Thư viện ảnh -->
+ <div class="card shadow-sm mb-4">
+ <div class="card-header bg-white py-3">
+ <h5 class="mb-0">Thư viện ảnh</h5>
+ </div>
+ <div class="card-body">
+ <div class="mb-3">
+ <label class="form-label">Thêm ảnh mới</label>
+ <input class="form-control" type="file" name="gallery[]" multiple accept="image/*">
+ </div>
+ <?php if(count($galleries) > 0): ?>
+ <hr>
+ <h6>Ảnh hiện tại (Chọn để xóa):</h6>
+ <div class="row g-2">
+ <?php $__currentLoopData = $galleries; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $img): $loop = $this->incrementLoopIndices();  ?>
+ <div class="col-4 position-relative">
+ <img src="<?php echo \htmlentities($img->image_path??'', ENT_QUOTES, 'UTF-8', false); ?>" class="img-thumbnail w-100" style="height: 80px; object-fit: cover;">
+ <a href="/admin/products/gallery/delete/<?php echo \htmlentities($img->id??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ class="position-absolute top-0 end-0 btn btn-sm btn-danger p-0 d-flex align-items-center justify-content-center"
+ style="width: 20px; height: 20px; border-radius: 50%; transform: translate(30%, -30%);"
+ onclick="return confirm('Bạn có chắc muốn xóa ảnh này?')">
+ <i class="fa-solid fa-times" style="font-size: 12px;"></i>
+ </a>
+ </div>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </div>
+ <?php endif; ?>
+ </div>
+ </div>
+
+ <div class="d-grid gap-2">
+ <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-save me-2"></i>Cập nhật</button>
+ </div>
+ </div>
+ </div>
+</form>
+
+<script>
+ document.addEventListener('DOMContentLoaded', function() {
+ let variantIndex = parseInt("<?php echo \htmlentities(count($variants)??'', ENT_QUOTES, 'UTF-8', false); ?>"); // Start from current count
+ const variantTable = document.querySelector('#variant-table tbody');
+ const addBtn = document.getElementById('add-variant');
+
+ addBtn.addEventListener('click', function() {
+ const tr = document.createElement('tr');
+ tr.className = 'variant-item';
+ tr.innerHTML = `
+ <input type="hidden" name="variants[${variantIndex}][id]" value="">
+ <td><input type="text" name="variants[${variantIndex}][color]" class="form-control form-control-sm" placeholder="Màu" required></td>
+ <td><input type="text" name="variants[${variantIndex}][size]" class="form-control form-control-sm" placeholder="Size" required></td>
+ <td><input type="number" name="variants[${variantIndex}][price]" class="form-control form-control-sm" placeholder="0" required></td>
+ <td><input type="number" name="variants[${variantIndex}][stock]" class="form-control form-control-sm" placeholder="0" required></td>
+ <td><input type="text" name="variants[${variantIndex}][sku]" class="form-control form-control-sm" placeholder="Mã kho"></td>
+ <td><button type="button" class="btn btn-sm btn-danger remove-variant"><i class="fa-solid fa-trash"></i></button></td>
+ `;
+ variantTable.appendChild(tr);
+ variantIndex++;
+ });
+
+ variantTable.addEventListener('click', function(e) {
+ if (e.target.closest('.remove-variant')) {
+ const tr = e.target.closest('tr');
+ // Allow removing even if it's the last one in Edit mode, or restrict as needed
+ tr.remove();
+ }
+ });
+ });
+</script>
+<?php $this->stopSection(); ?>
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('layouts.admin'); } ?>

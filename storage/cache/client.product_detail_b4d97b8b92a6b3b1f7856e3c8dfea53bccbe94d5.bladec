@@ -1,0 +1,140 @@
+<?php $_shouldextend[1]=1; ?>
+
+<?php $this->startSection('title', $title); ?>
+
+<?php $this->startSection('content'); ?>
+<div class="container mt-4">
+ <div class="row">
+ <!-- Ảnh sản phẩm -->
+ <div class="col-md-5">
+ <?php if(count($galleries) > 0): ?>
+ <img src="<?php echo \htmlentities($galleries[0]->image_path??'', ENT_QUOTES, 'UTF-8', false); ?>" id="main-image" class="img-fluid border mb-2" alt="<?php echo \htmlentities($product->name??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ <div class="d-flex flex-wrap gap-2">
+ <?php $__currentLoopData = $galleries; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $img): $loop = $this->incrementLoopIndices();  ?>
+ <img src="<?php echo \htmlentities($img->image_path??'', ENT_QUOTES, 'UTF-8', false); ?>" class="img-thumbnail" style="width: 80px; height: 80px; cursor: pointer;" onclick="document.getElementById('main-image').src=this.src">
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </div>
+ <?php else: ?>
+ <img src="https://placehold.co/600x600?text=No+Image" class="img-fluid border" alt="No Image">
+ <?php endif; ?>
+ </div>
+
+ <!-- Thông tin sản phẩm -->
+ <div class="col-md-7">
+ <h2 class="fw-bold"><?php echo \htmlentities($product->name??'', ENT_QUOTES, 'UTF-8', false); ?></h2>
+ <p>Danh mục: <a href="/shop?category=<?php echo \htmlentities($product->category_id??'', ENT_QUOTES, 'UTF-8', false); ?>"><?php echo \htmlentities($product->category_name??'', ENT_QUOTES, 'UTF-8', false); ?></a> | Thương hiệu: <?php echo \htmlentities($product->brand_name??'', ENT_QUOTES, 'UTF-8', false); ?> | Lượt xem: <?php echo \htmlentities($product->view_count??'', ENT_QUOTES, 'UTF-8', false); ?></p>
+
+ <h3 class="text-danger fw-bold" id="display-price">
+ <?php if(count($variants) > 0): ?>
+ <?php echo \htmlentities(number_format($variants[0]->price, 0, ',', '.')??'', ENT_QUOTES, 'UTF-8', false); ?> đ
+ <?php else: ?>
+ Liên hệ
+ <?php endif; ?>
+ </h3>
+
+ <!-- Chọn biến thể -->
+ <form action="/cart/add" method="POST">
+ <?php if(count($variants) > 0): ?>
+ <div class="mt-3">
+ <label class="fw-bold">Chọn phân loại:</label>
+ <div class="mt-2">
+ <?php $__currentLoopData = $variants; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $key => $var): $loop = $this->incrementLoopIndices();  ?>
+ <button type="button" class="btn btn-outline-secondary btn-sm variant-btn <?php echo \htmlentities($key == 0 ? 'active' : ''??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ data-id="<?php echo \htmlentities($var->id??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ data-price="<?php echo \htmlentities($var->price??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ data-stock="<?php echo \htmlentities($var->stock_quantity??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ onclick="selectVariant(this)">
+ <?php echo \htmlentities($var->color??'', ENT_QUOTES, 'UTF-8', false); ?> / <?php echo \htmlentities($var->size??'', ENT_QUOTES, 'UTF-8', false); ?>
+
+ </button>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </div>
+ <p class="mt-2">Tồn kho: <span id="stock-display"><?php echo \htmlentities($variants[0]->stock_quantity??'', ENT_QUOTES, 'UTF-8', false); ?></span></p>
+
+ <!-- Hidden Input for Selected Variant -->
+ <input type="hidden" name="variant_id" id="selected_variant_id" value="<?php echo \htmlentities($variants[0]->id??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ </div>
+ <?php endif; ?>
+
+ <hr>
+
+ <!-- Nút mua hàng -->
+ <div class="d-flex align-items-center gap-3">
+ <input type="number" name="quantity" value="1" min="1" class="form-control" style="width: 70px;">
+ <button type="submit" class="btn btn-dark">Thêm vào giỏ hàng</button>
+ </div>
+ </form>
+
+ <div class="mt-4">
+ <h5>Mô tả sản phẩm</h5>
+ <p><?php echo \htmlentities($product->description??'', ENT_QUOTES, 'UTF-8', false); ?></p>
+ </div>
+ </div>
+ </div>
+
+ <div class="row mt-5">
+ <div class="col-12">
+ <h4>Chi tiết sản phẩm</h4>
+ <div class="border p-3 bg-light">
+ <?php echo nl2br($product->content); ?>
+
+ </div>
+ </div>
+ </div>
+
+ <!-- Sản phẩm liên quan -->
+ <?php if(count($related) > 0): ?>
+ <div class="row mt-5">
+ <h4>Sản phẩm liên quan</h4>
+ <?php $__currentLoopData = $related; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $rel): $loop = $this->incrementLoopIndices();  ?>
+ <div class="col-md-3 mb-3">
+ <div class="card">
+ <img src="<?php echo \htmlentities($rel->image ?? 'https://placehold.co/300x300'??'', ENT_QUOTES, 'UTF-8', false); ?>" class="card-img-top" alt="<?php echo \htmlentities($rel->name??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ <div class="card-body p-2 text-center">
+ <h6 class="card-title mb-1"><a href="/product/<?php echo \htmlentities($rel->slug??'', ENT_QUOTES, 'UTF-8', false); ?>" class="text-decoration-none text-dark"><?php echo \htmlentities($rel->name??'', ENT_QUOTES, 'UTF-8', false); ?></a></h6>
+ </div>
+ </div>
+ </div>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </div>
+ <?php endif; ?>
+</div>
+
+<script>
+ function selectVariant(btn) {
+ // Read data from attributes
+ const price = btn.getAttribute('data-price');
+ const stock = btn.getAttribute('data-stock');
+ const id = btn.getAttribute('data-id');
+
+ // Update active class
+ document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+
+ // Update Price and Stock
+ const formattedPrice = new Intl.NumberFormat('vi-VN', {
+ style: 'currency',
+ currency: 'VND'
+ }).format(price);
+
+ document.getElementById('display-price').innerText = formattedPrice.replace('₫', 'đ');
+ document.getElementById('stock-display').innerText = stock;
+
+ // Update hidden input
+ document.getElementById('selected_variant_id').value = id;
+ }
+</script>
+
+<style>
+ /* Simple Active State for Variant Buttons */
+ .variant-btn.active {
+ background-color: #6c757d;
+ color: white;
+ border-color: #6c757d;
+ }
+</style>
+<?php $this->stopSection(); ?>
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('layouts.master'); } ?>
